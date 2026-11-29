@@ -48,6 +48,9 @@ async function checkPendingChanges() {
     changes.textContent = changed.length
       ? `${changed.length} changed file${changed.length === 1 ? '' : 's'} awaiting publication:`
       : 'No changes awaiting publication.'
+    if (preview && ['behind', 'diverged'].includes(comparison.status)) {
+      changes.textContent = 'Preview history changed. Publish to update PROD preview; file list may be incomplete.'
+    }
     for (const { status, filename } of changed.slice(0, 30)) {
       const item = document.createElement('li')
       item.textContent = `${status}: ${filename}`

@@ -44,7 +44,7 @@ async function refreshDeployments() {
   const body = history.querySelector('tbody')
   const status = history.querySelector('[role="status"]')
   try {
-    const query = `per_page=10&branch=${encodeURIComponent(branch)}${previewPr && !document.querySelector('#publish') ? '&event=pull_request' : ''}`
+    const query = `per_page=10&branch=${encodeURIComponent(branch)}${history.dataset.workflow === 'ci.yml' ? '&event=pull_request' : ''}`
     const { workflow_runs: runs = [] } = await githubGet(
       `/repos/${repository}/actions/workflows/${history.dataset.workflow}/runs?${query}`,
     )
