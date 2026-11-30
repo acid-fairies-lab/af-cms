@@ -8,42 +8,63 @@
     <link rel="stylesheet" href="./deployments.css" />
   </head>
   <body>
-    <p>Publish all saved changes to the production website.</p>
-    <nav class="actions">
-      <a class="button" href="https://stg.acidfairies.cc.cd" target="_blank" rel="noopener noreferrer">Open STG</a>
-      <a class="button" href="https://acidfairies.cc.cd" target="_blank" rel="noopener noreferrer">Open PROD</a>
-    </nav>
-    <p id="changes" role="status">Checking for unpublished changes…</p>
-    <ul id="files" hidden></ul>
-    <button type="button" id="publish">Publish Changes</button>
-    <dialog id="publish-dialog" aria-labelledby="publish-target">
-      <p id="publish-target"></p>
-      <form method="dialog">
-        <button value="cancel" autofocus>Cancel</button>
-        <button value="publish">Publish</button>
-      </form>
-    </dialog>
-    <p id="status" role="status" hidden></p>
-    <section data-workflow="deploy-prod.yml">
-      <h2>Deployment history</h2>
-      <p>Auto-refreshes every 30s (10s during deployment).</p>
-      <p>If a deployment gets stuck, open its run in GitHub Actions and investigate it manually.</p>
-      <p role="status">Loading deployment history…</p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Run</th>
-            <th scope="col">Status</th>
-            <th scope="col">Started</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      <nav class="actions">
-        <button type="button" data-refresh>Refresh</button>
-        <a class="button" id="actions" target="_blank" rel="noopener noreferrer">GitHub Actions</a>
-      </nav>
-    </section>
+    <main class="deployment-layout">
+      <section data-shipping-preview="https://acidfairies.cc.cd/checkout-catalog.json">
+        <h2>Shipping cost preview</h2>
+        <label
+          >Country
+          <select></select
+        ></label>
+        <nav class="actions">
+          <button type="button">Refresh rates</button>
+          <a class="button" href="https://acidfairies.cc.cd/checkout-catalog.json" target="_blank" rel="noopener noreferrer"
+            >View checkout catalog (PROD)</a
+          >
+        </nav>
+        <p role="status"></p>
+        <ul></ul>
+      </section>
+      <section>
+        <h2>Deployment</h2>
+        <p>Publish all saved changes to the production website.</p>
+        <nav class="actions">
+          <a class="button" href="https://stg.acidfairies.cc.cd" target="_blank" rel="noopener noreferrer">Open STG</a>
+          <a class="button" href="https://acidfairies.cc.cd" target="_blank" rel="noopener noreferrer">Open PROD</a>
+        </nav>
+        <p id="changes" role="status">Checking for unpublished changes…</p>
+        <ul id="files" hidden></ul>
+        <button type="button" id="publish">Publish Changes</button>
+        <dialog id="publish-dialog" aria-labelledby="publish-target">
+          <p id="publish-target"></p>
+          <form method="dialog">
+            <button value="cancel" autofocus>Cancel</button>
+            <button value="publish">Publish</button>
+          </form>
+        </dialog>
+        <p id="status" role="status" hidden></p>
+        <section data-workflow="deploy-prod.yml">
+          <h3>Deployment history</h3>
+          <p>Auto-refreshes every 30s (10s during deployment).</p>
+          <p>If a deployment gets stuck, open its run in GitHub Actions and investigate it manually.</p>
+          <p role="status">Loading deployment history…</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Run</th>
+                <th scope="col">Status</th>
+                <th scope="col">Started</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <nav class="actions">
+            <button type="button" data-refresh>Refresh</button>
+            <a class="button" id="actions" target="_blank" rel="noopener noreferrer">GitHub Actions</a>
+          </nav>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="./shipping-preview.js"></script>
     <script type="module" src="./publish.js"></script>
   </body>
 </html>

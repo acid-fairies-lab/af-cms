@@ -6,7 +6,7 @@ body {
   font:
     16px system-ui,
     sans-serif;
-  padding: 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
   background: light-dark(#fff, #17191b);
   color: CanvasText;
 }
@@ -47,6 +47,37 @@ table {
 th,
 td {
   border-bottom: 1px solid light-dark(#ddd, #444);
-  padding: 0.5rem 2rem 0.5rem 0;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  overflow-wrap: anywhere;
   text-align: left;
+}
+
+.deployment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.deployment-layout > section > h2 {
+  margin-top: 0;
+}
+
+[data-shipping-preview] label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+[data-shipping-preview] select {
+  font: inherit;
+  max-width: 100%;
+  padding: 0.5rem;
+}
+
+@media (max-width: 52rem) {
+  .deployment-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

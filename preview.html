@@ -8,30 +8,51 @@
     <link rel="stylesheet" href="./deployments.css" />
   </head>
   <body>
-    <p>Review saved changes before publishing.</p>
-    <nav class="actions">
-      <a class="button" href="https://stg.acidfairies.cc.cd" target="_blank" rel="noopener noreferrer">Open STG</a>
-    </nav>
-    <section data-workflow="deploy-stg.yml">
-      <h2>Deployment history</h2>
-      <p>Auto-refreshes every 30s (10s during deployment).</p>
-      <p>If a deployment gets stuck, open its run in GitHub Actions and investigate it manually.</p>
-      <p role="status">Loading deployment history…</p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Run</th>
-            <th scope="col">Status</th>
-            <th scope="col">Started</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-      <nav class="actions">
-        <button type="button" data-refresh>Refresh</button>
-        <a class="button" id="actions" target="_blank" rel="noopener noreferrer">GitHub Actions</a>
-      </nav>
-    </section>
+    <main class="deployment-layout">
+      <section data-shipping-preview="https://stg.acidfairies.cc.cd/checkout-catalog.json">
+        <h2>Shipping cost preview</h2>
+        <label
+          >Country
+          <select></select
+        ></label>
+        <nav class="actions">
+          <button type="button">Refresh rates</button>
+          <a class="button" href="https://stg.acidfairies.cc.cd/checkout-catalog.json" target="_blank" rel="noopener noreferrer"
+            >View checkout catalog (STG)</a
+          >
+        </nav>
+        <p role="status"></p>
+        <ul></ul>
+      </section>
+      <section>
+        <h2>Deployment</h2>
+        <p>Review saved changes before publishing.</p>
+        <nav class="actions">
+          <a class="button" href="https://stg.acidfairies.cc.cd" target="_blank" rel="noopener noreferrer">Open STG</a>
+        </nav>
+        <section data-workflow="deploy-stg.yml">
+          <h3>Deployment history</h3>
+          <p>Auto-refreshes every 30s (10s during deployment).</p>
+          <p>If a deployment gets stuck, open its run in GitHub Actions and investigate it manually.</p>
+          <p role="status">Loading deployment history…</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Run</th>
+                <th scope="col">Status</th>
+                <th scope="col">Started</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <nav class="actions">
+            <button type="button" data-refresh>Refresh</button>
+            <a class="button" id="actions" target="_blank" rel="noopener noreferrer">GitHub Actions</a>
+          </nav>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="./shipping-preview.js"></script>
     <script type="module" src="./deployments.js"></script>
   </body>
 </html>

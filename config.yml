@@ -293,12 +293,12 @@ collections:
             display_fields: ['{{title}} ({{permalink}}) {{comment}}']
             required: false
             hint: Page shown after checkout. If not selected or unavailable, the customer returns to the cart.
-      - label: Shipping
-        name: shipping
-        file: /content/settings/shipping.md
-        icon: local_shipping
+      - label: Shipping countries
+        name: shipping-countries
+        file: /content/settings/shipping-countries.md
+        icon: public
         fields:
-          - {label: Section, name: section, widget: hidden, default: shipping}
+          - {label: Section, name: section, widget: hidden, default: shipping-countries}
           - label: Supported countries
             name: supportedCountries
             widget: select
@@ -543,6 +543,22 @@ collections:
               - {label: Yemen, value: YE}
               - {label: Zambia, value: ZM}
               - {label: Zimbabwe, value: ZW}
+      - label: Shipping rates
+        name: shipping
+        file: /content/settings/shipping.md
+        icon: local_shipping
+        fields:
+          - {label: Section, name: section, widget: hidden, default: shipping}
+          - label: Shipping regions
+            name: regions
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.name}}'
+            fields:
+              - {label: ID, name: id, widget: uuid}
+              - {label: Name, name: name, widget: string}
+              - {label: Countries, name: countries, widget: select, multiple: true, options: *shippingCountries}
           - label: Shipping methods
             name: shippingMethods
             widget: list
@@ -555,6 +571,22 @@ collections:
               - {label: Name, name: name, widget: string, maxlength: 50}
               - {label: Estimated delivery, name: estimate, widget: string, maxlength: 47, required: false, hint: 'For example: 5–10 business days.'}
               - {label: Default shipping price, name: defaultPrice, widget: number, value_type: float, min: 0, max: 100000, step: 0.01, required: false, hint: Fee per order in the shop currency. Enter 0 for free shipping or leave blank to offer this method only in countries listed below.}
+              - label: Regional prices
+                name: regionalPrices
+                widget: list
+                required: false
+                collapsed: true
+                hint: First matching region wins, from top to bottom. Country exceptions take priority.
+                fields:
+                  - label: Region
+                    name: region
+                    widget: relation
+                    collection: settings
+                    file: shipping
+                    search_fields: ['regions.*.name']
+                    value_field: '{{regions.*.id}}'
+                    display_fields: ['{{regions.*.name}} ({{regions.*.id}})']
+                  - {label: Shipping price, name: price, widget: number, value_type: float, min: 0, max: 100000, step: 0.01}
               - label: Shipping exceptions
                 name: exceptions
                 widget: list
